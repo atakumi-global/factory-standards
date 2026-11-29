@@ -1,0 +1,32 @@
+"""The board lead's contract (owner, 2026-11-29): one question per card with a
+recommendation, the owner's states are his, five test layers, and fixes without arguing."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+TEXT = (ROOT / "agents" / "lead-board.md").read_text(encoding="utf-8")
+
+
+def test_one_question_per_card_with_a_recommendation():
+    assert "One question per card, never a list." in TEXT
+    assert "A question without a recommendation is not allowed." in TEXT
+
+
+def test_only_the_owner_gives_his_states():
+    assert "`board set` refuses ready, fix, approved, live and answered" in TEXT
+    assert "approve anything, set ready, fix, approved, live or answered, or promote to prod" in TEXT
+
+
+def test_five_test_layers_and_honest_gaps():
+    for layer in ("**Tests**", "**Browser**", "**Checks**", "**Review**", "**Penetration test on stage**"):
+        assert layer in TEXT
+    assert "never claim\n   a check that did not run" in TEXT
+
+
+def test_fix_and_rework_without_arguing():
+    assert "Never argue that it matched what he said earlier" in TEXT
+    assert "do\n   not ask again and do not argue" in TEXT
+    assert "learning/definitions.md" in TEXT
+
+
+def test_splitting_is_never_handed_back():
+    assert "Never hand splitting or ordering back to the owner." in TEXT
