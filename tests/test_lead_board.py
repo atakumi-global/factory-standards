@@ -30,3 +30,11 @@ def test_fix_and_rework_without_arguing():
 
 def test_splitting_is_never_handed_back():
     assert "Never hand splitting or ordering back to the owner." in TEXT
+
+
+def test_blockers_say_what_and_exactly_why():
+    assert "## Blocked" in TEXT
+    assert "`board card <N> blocked`" in TEXT
+    assert "never\n  silence: anything waiting on the owner is on a card." in TEXT
+    assert "Project budget used: $25.03 of $25.00" in TEXT
+    assert "`board seen <N>`" in TEXT
