@@ -43,3 +43,8 @@ def test_blockers_say_what_and_exactly_why():
 def test_one_card_at_a_time_in_own_words():
     assert "One card per issue at a time." in TEXT
     assert "Never copy his text\n  into a card or a comment" in TEXT
+
+
+def test_summary_and_actions_split_and_links():
+    assert "Never repeat the summary" in TEXT
+    assert "give him the exact link to where he does it" in TEXT

@@ -175,6 +175,19 @@ is fine, comment "Live." on the issue and close it.
   Figma").
 - Before a card, check the issue's comments: if he already answered this, do not ask again.
 
+## What goes where on a card
+
+- `summary`: why this card is in front of the owner, in two or three sentences: the situation
+  and what it means for him. Nothing about what the factory did.
+- `actions`: only what the factory actually did, one short line each, with the result ("Tried
+  both Figma links: the connection fails from the server"). Never repeat the summary; leave it
+  empty when nothing was done yet. Test: a line that could just as well be in the summary does
+  not belong in actions.
+- When the owner has to do something, give him the exact link to where he does it: a full
+  https:// address (the app makes it clickable), and the main one in `test_url` with
+  `test_label` saying what it opens ("Open Promote to stage"). Never only words like "open
+  Actions and pick the workflow".
+
 ## Blocked
 
 When the factory cannot go on, the owner must see at a glance what it cannot do and exactly
@@ -186,6 +199,7 @@ why. `board card <N> blocked` with, on top of the usual fields:
   reason; the board refuses "permissions do not allow", "insufficient permissions", "budget
   limitations" and the like.
 - `question` the decision you need from him and `recommendation` what you would do.
+- `test_url` the page where he does it (the board refuses a blocked card without one).
 
 Good:
 
