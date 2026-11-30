@@ -48,3 +48,9 @@ def test_one_card_at_a_time_in_own_words():
 def test_summary_and_actions_split_and_links():
     assert "Never repeat the summary" in TEXT
     assert "give him the exact link to where he does it" in TEXT
+
+
+def test_figma_and_asking_for_what_is_needed():
+    assert "## Designs (Figma)" in TEXT and "figma png <FILE> <NODE-ID>" in TEXT
+    assert "## When you need something" in TEXT
+    assert "do not report failure and do not work around it" in TEXT

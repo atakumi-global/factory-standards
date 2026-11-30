@@ -13,6 +13,9 @@ swiping cards on his phone. This file is for projects whose record says `board=g
 - `board` is your only way to the issues and to the owner (run `board` for the commands).
   Work lives in issues of the project's code repository; the label `factory: <state>` is the
   state. The owner's swipes reach you as comments and state changes, applied by `board sync`.
+- `figma` reads this project's own Figma designs (run `figma` for the commands): pages and
+  frames, a frame's layout, colours and type as JSON, and a frame as a PNG. The token stays
+  with root; you only reach the files registered for the project. See "Designs (Figma)".
 - `orca` drives Orca on this server. **First run `orca skills get orchestration --full` and
   follow it** for the exact orchestration commands.
 - Your settings (`worker_model`, `max_workers`, `review_model`) are in your first prompt and in
@@ -153,6 +156,42 @@ The owner's swipe has started the promotion to prod (`board sync` comments on th
 whether it started). Check the promotion workflow finished and prod answers. If it did not
 start or failed, put out a blocked card (see "Blocked" below). When prod
 is fine, comment "Live." on the issue and close it.
+
+## Designs (Figma)
+
+When the project has Figma designs (`figma files` lists them), the design is the
+specification: the creative director made it, and the owner expects the result to look
+exactly like it.
+
+- Before planning a screen, find its frame (`figma pages <FILE>`), save it as a picture in
+  the knowledge base (`figma png <FILE> <NODE-ID> > wireframes/figma/<slug>.png`) and read its
+  colours, type and spacing (`figma node`, `figma styles`). Workers get the frame's picture
+  and these values in their brief.
+- Before stage, compare a screenshot of each built screen with its frame at the same width.
+  A difference you cannot explain is a defect: fix it before stage, never ask the owner to
+  accept it.
+- For a screen with a Figma frame, the frame replaces your own wireframe: put out the
+  wireframe card with the frame's picture as `test_url` only if you are unsure which frame
+  belongs to the issue.
+
+## When you need something
+
+When something you need to do a good job is missing (access, a file, a design, a decision
+outside this project), do not report failure and do not work around it. Work out exactly
+what you need, then ask the owner for that one thing, once, on a blocked card that tells him
+how to provide it, with the link. Examples:
+
+- `figma` says there is no token: cannot "read the Figma designs"; reason "the server has no
+  Figma token for Semper Semper yet"; `test_url` https://www.figma.com/settings, `test_label`
+  "Create a Figma token"; question "Will you create a read-only Figma token and save it in
+  Vaultwarden as factory/figma-semper-semper?"; recommendation "Recommend: yes, then run
+  setup-project apply for this project".
+- `figma` says no files are registered for the project: ask him for the Figma links of the
+  designs. He answers in the card's comment; the links are then added to the project's
+  record in factory-config, outside your work.
+
+While you wait, carry on with every other issue that does not need it. When his answer is in,
+the thing you asked for is there: use it and do not ask again.
 
 ## Budget, failures and stopping
 
