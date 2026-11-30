@@ -38,3 +38,8 @@ def test_blockers_say_what_and_exactly_why():
     assert "never\n  silence: anything waiting on the owner is on a card." in TEXT
     assert "Project budget used: $25.03 of $25.00" in TEXT
     assert "`board seen <N>`" in TEXT
+
+
+def test_one_card_at_a_time_in_own_words():
+    assert "One card per issue at a time." in TEXT
+    assert "Never copy his text\n  into a card or a comment" in TEXT

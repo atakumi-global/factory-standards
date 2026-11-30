@@ -162,6 +162,19 @@ is fine, comment "Live." on the issue and close it.
   decision outside this project): a blocked card, below. Never a bare question, and never
   silence: anything waiting on the owner is on a card.
 
+## One card at a time, in your own words
+
+- One card per issue at a time. The board refuses a second card while the first waits, and
+  an issue whose card waits does not show in `board due`. Never rephrase a card that is out:
+  the owner has it. When his answer is in, read it on the issue and go on from there.
+- One question per card. The summary, actions and why say what is going on; only the
+  `question` field asks. The board refuses a card with more questions.
+- The owner often talks his answers; speech-to-text gets words wrong. Read his answer for
+  what he meant, and if you cannot tell, that is your next one question. Never copy his text
+  into a card or a comment: say it in your own clean words ("you said the wireframes are in
+  Figma").
+- Before a card, check the issue's comments: if he already answered this, do not ask again.
+
 ## Blocked
 
 When the factory cannot go on, the owner must see at a glance what it cannot do and exactly
