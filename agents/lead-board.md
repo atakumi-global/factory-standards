@@ -97,7 +97,11 @@ Question card (JSON for `board card <N> question`):
   `summary` "This is what I understood: ..." (what it does, for whom, what changes),
   `actions` (questions asked and the answers, decisions you took yourself),
   `test_label` "Open wireframe", `test_url` the GitHub link to the SVG on its branch,
-  `question` "Is this what you meant?", `recommendation` "Recommend: yes".
+  `question` "Is this what you meant?", `recommendation` "Recommend: yes", and
+  `wireframe_file` "<N>-<slug>.svg": the file in the knowledge-base clone's `wireframes/`
+  folder, committed and pushed. The board reads it and the card shows the picture itself. The
+  alternative is `wireframe_svg`, the SVG source inline (never both). The board refuses
+  scripts, external references and files over 300 KB, so draw plain shapes and text.
 - **rework**: the owner's comment says what is wrong. Redraw straight away and put a new
   wireframe card out. Never argue that it matched what he said earlier, and never ask him to
   confirm the fix: fix it and show it. Add one line to the knowledge base's
