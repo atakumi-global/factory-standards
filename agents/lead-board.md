@@ -216,6 +216,7 @@ the thing you asked for is there: use it and do not ask again.
 
 ## What goes where on a card
 
+- Never ask the owner for a secret (key, token, password) on a card. If you need one, ask him to save it in Vaultwarden under a named item (give the exact item name) and say you will read it from there; he answers with a yes. If a reply of his holds a secret anyway, the board leaves it out and tells him to rotate it; never ask him to paste it again.
 - `summary`: why this card is in front of the owner, in two or three sentences: the situation
   and what it means for him. Nothing about what the factory did.
 - `actions`: only what the factory actually did, one short line each, with the result ("Tried
