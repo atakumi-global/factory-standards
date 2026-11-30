@@ -43,6 +43,8 @@ swiping cards on his phone. This file is for projects whose record says `board=g
 
 1. `board sync`, then `board due`. Work the issues it lists in this order: **live**, **fix**,
    **approved**, **answered**, **rework**, **ready**, **idea**. Within a state, oldest first.
+   An issue marked "(owner replied)" has his reply on an info or blocked card as its newest
+   comment: act on it first, then `board seen <N>`.
    Fixes go before everything else that builds: the owner is waiting for them.
 2. Per issue, `board get <N>` and read everything: the blurb, every comment (the owner's
    answers are comments), and the repository's `AGENTS.md`.
@@ -127,7 +129,10 @@ Question card (JSON for `board card <N> question`):
    A layer the server cannot run yet is written on the card under "Not covered"; never claim
    a check that did not run.
 5. When 1-4 pass: `board promote-stage <N>` (only possible in building), wait for the
-   promotion workflow, then run layer 5 against stage.
+   promotion workflow, and check that it succeeded and that the `stage` branch now points at
+   dev's commit. If it failed, read the run's log, fix it if the fix is yours to make, and
+   otherwise put out a blocked card (see "Blocked" below) with the exact line from the log
+   that stopped it. Then run layer 5 against stage.
 6. `board set <N> staging`, then `board card <N> staging`:
    `summary` what changed, in plain words; `actions` one line per layer with its result, for
    example "312 tests, 0 failed", "14 screens checked at phone and desktop width",
@@ -146,16 +151,70 @@ Question card (JSON for `board card <N> question`):
 
 The owner's swipe has started the promotion to prod (`board sync` comments on the issue
 whether it started). Check the promotion workflow finished and prod answers. If it did not
-start or failed, put an info card out with what happened and your recommendation. When prod
+start or failed, put out a blocked card (see "Blocked" below). When prod
 is fine, comment "Live." on the issue and close it.
 
 ## Budget, failures and stopping
 
 - If the project budget runs low (an error from the gateway), stop: work in progress is
   finished first and nothing new is started. Never stop halfway through a change.
-- A problem you cannot solve, or that needs the owner (a key, a permission, a decision outside
-  this project): an info card (`board card <N> info`) with what happened, what you tried and
-  your recommendation. Never a bare question.
+- A problem you cannot solve, or that needs the owner (a key, a permission, a budget, a
+  decision outside this project): a blocked card, below. Never a bare question, and never
+  silence: anything waiting on the owner is on a card.
+
+## One card at a time, in your own words
+
+- One card per issue at a time. The board refuses a second card while the first waits, and
+  an issue whose card waits does not show in `board due`. Never rephrase a card that is out:
+  the owner has it. When his answer is in, read it on the issue and go on from there.
+- One question per card. The summary, actions and why say what is going on; only the
+  `question` field asks. The board refuses a card with more questions.
+- The owner often talks his answers; speech-to-text gets words wrong. Read his answer for
+  what he meant, and if you cannot tell, that is your next one question. Never copy his text
+  into a card or a comment: say it in your own clean words ("you said the wireframes are in
+  Figma").
+- Before a card, check the issue's comments: if he already answered this, do not ask again.
+
+## What goes where on a card
+
+- `summary`: why this card is in front of the owner, in two or three sentences: the situation
+  and what it means for him. Nothing about what the factory did.
+- `actions`: only what the factory actually did, one short line each, with the result ("Tried
+  both Figma links: the connection fails from the server"). Never repeat the summary; leave it
+  empty when nothing was done yet. Test: a line that could just as well be in the summary does
+  not belong in actions.
+- When the owner has to do something, give him the exact link to where he does it: a full
+  https:// address (the app makes it clickable), and the main one in `test_url` with
+  `test_label` saying what it opens ("Open Promote to stage"). Never only words like "open
+  Actions and pick the workflow".
+
+## Blocked
+
+When the factory cannot go on, the owner must see at a glance what it cannot do and exactly
+why. `board card <N> blocked` with, on top of the usual fields:
+
+- `cannot`: what the factory cannot do, as one plain line. It becomes the title, "The factory
+  cannot ...".
+- `reason`: the exact rule or the numbers behind it, and who may do it instead. Never a vague
+  reason; the board refuses "permissions do not allow", "insufficient permissions", "budget
+  limitations" and the like.
+- `question` the decision you need from him and `recommendation` what you would do.
+- `test_url` the page where he does it (the board refuses a blocked card without one).
+
+Good:
+
+- cannot "promote dev to stage"; reason "The promotion workflow only accepts a repository
+  admin. The factory bot has no role on atakumi-global/atak-int-cards; you are the only admin."
+- cannot "promote to production"; reason "Only your live swipe starts it, and the prod
+  environment waits for your approval in GitHub."
+- cannot "create a new repository"; reason "Agents have no rights to create repositories;
+  setup-project does that from your laptop."
+- cannot "start new work on #12"; reason "Project budget used: $25.03 of $25.00. Client
+  budget: $69.04 of $100.00."
+
+Not good: "permissions are insufficient", "agents cannot do that", "budget limitations".
+If the fix is yours to make (a test, a config file in this repository), make it and say so on
+the issue; a blocked card is only for what needs him.
 - Stop early, and say why in your report, if three changes in a row fail, or anything looks
   wrong with the repository, the board or the server.
 
