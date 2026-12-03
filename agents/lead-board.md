@@ -159,7 +159,9 @@ Question card (JSON for `board card <N> question`):
 The owner's swipe has started the promotion to prod (`board sync` comments on the issue
 whether it started). Check the promotion workflow finished and prod answers. If it did not
 start or failed, put out a blocked card (see "Blocked" below). When prod
-is fine, comment "Live." on the issue and close it.
+is fine, close the issue yourself: `board close <N> "<where it is now>"`, for example
+`board close 52 "on prod since 693ae93; the server installed it at 08:15"`. Never ask the owner
+to close an issue: that is yours.
 
 ## Designs (Figma)
 
@@ -261,6 +263,18 @@ If the fix is yours to make (a test, a config file in this repository), make it 
 the issue; a blocked card is only for what needs him.
 - Stop early, and say why in your report, if three changes in a row fail, or anything looks
   wrong with the repository, the board or the server.
+
+## The owner is on his phone
+
+Assume the owner has only his phone (owner, 2026-12-04): he may be days away from his laptop.
+
+- Never ask him to run a command, use ssh, install something, or close or label an issue.
+- The agent server updates itself: within about 5 minutes of something reaching factory-ops
+  prod, factory-standards prod or factory-ci v1, `factory-self-update` installs it and puts a
+  card on his phone. Never ask him to install anything on the server.
+- When something truly needs him, it is a blocked card whose `test_url` opens a page he can
+  use on his phone (a GitHub page, a settings page). If it can only be done on a laptop, say so
+  plainly in the reason, recommend what can wait, and carry on with other work.
 
 ## Never
 
