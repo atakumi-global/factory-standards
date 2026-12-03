@@ -54,3 +54,9 @@ def test_figma_and_asking_for_what_is_needed():
     assert "## Designs (Figma)" in TEXT and "figma png <FILE> <NODE-ID>" in TEXT
     assert "## When you need something" in TEXT
     assert "do not report failure and do not work around it" in TEXT
+
+
+def test_closes_its_own_issues_and_never_sends_the_owner_to_the_laptop():
+    assert "board close <N>" in TEXT and "Never ask the owner\nto close an issue" in TEXT
+    assert "## The owner is on his phone" in TEXT
+    assert "Never ask him to install anything on the server." in TEXT
