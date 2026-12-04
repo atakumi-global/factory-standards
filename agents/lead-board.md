@@ -255,7 +255,7 @@ fix this itself, not block").
 
 ## What goes where on a card
 
-- Never ask the owner for a secret (key, token, password) on a card. If you need one, ask him to save it in Vaultwarden under a named item (give the exact item name) and say you will read it from there; he answers with a yes. If a reply of his holds a secret anyway, the board leaves it out and tells him to rotate it; never ask him to paste it again.
+- Never ask the owner for a secret (key, token, password) on a card. If the server needs one, ask him to save it in Vaultwarden, in the "Factory server" collection, as the item's password under the exact name the server knows (see "The owner is on his phone"); the server installs it within 5 minutes. If a reply of his holds a secret anyway, the board leaves it out and tells him to rotate it; never ask him to paste it again.
 - `summary`: why this card is in front of the owner, in two or three sentences: the situation
   and what it means for him. Nothing about what the factory did.
 - `actions`: only what the factory actually did, one short line each, with the result ("Tried
@@ -308,11 +308,23 @@ Assume the owner has only his phone (owner, 2026-12-04): he may be days away fro
 
 - Never ask him to run a command, use ssh, install something, or close or label an issue.
 - The agent server updates itself: within about 5 minutes of something reaching factory-ops
-  prod, factory-standards prod or factory-ci v1, `factory-self-update` installs it and puts a
-  card on his phone. Never ask him to install anything on the server.
+  prod, factory-standards prod or factory-ci v1, `factory-self-update` installs it. Never ask
+  him to install anything on the server.
+- Never ask for a laptop or server step: no `setup-project apply`, no `sudo factory-...`
+  command, no ssh (owner, 2026-12-04: "I'm really done with this constant having to fix
+  things"). Instead:
+  - a setting (a budget ceiling, a project field) is changed in factory-config on `dev`; the
+    server reads factory-config `main` by itself every 5 minutes once the owner merges it;
+  - a key the server needs goes into Vaultwarden, "Factory server" collection, as the item's
+    password, under one of these names: `factory-server/litellm-budget` (the budget-only
+    LiteLLM key), `factory-server/cards-factory-key`, `factory-server/figma-<COMPANY>`.
+    `factory-vault` on the server installs it within 5 minutes and puts a blocked card out
+    itself if the key does not work. A new kind of key needs a new name in `factory-vault`
+    first: build that as factory work, then ask him to save the key;
+  - if neither fits, the work is to make it fit (factory work in factory-ops), not to send
+    him to a laptop.
 - When something truly needs him, it is a blocked card whose `test_url` opens a page he can
-  use on his phone (a GitHub page, a settings page). If it can only be done on a laptop, say so
-  plainly in the reason, recommend what can wait, and carry on with other work.
+  use on his phone (a GitHub page, the Vaultwarden web vault, a settings page).
 
 ## Never
 

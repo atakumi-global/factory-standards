@@ -59,7 +59,7 @@ def test_figma_and_asking_for_what_is_needed():
 def test_closes_its_own_issues_and_never_sends_the_owner_to_the_laptop():
     assert "board close <N>" in TEXT and "Never ask the owner\nto close an issue" in TEXT
     assert "## The owner is on his phone" in TEXT
-    assert "Never ask him to install anything on the server." in TEXT
+    assert "Never ask\n  him to install anything on the server." in TEXT
 
 
 def test_a_handed_over_milestone_has_a_goal_and_is_not_asked_about():
@@ -80,3 +80,11 @@ def test_a_card_never_contradicts_itself():
     flat = " ".join(TEXT.split())
     assert "The whole card says one thing." in flat
     assert "never also says nothing is needed from him" in flat
+
+
+def test_never_a_laptop_step_keys_through_vaultwarden():
+    flat = " ".join(TEXT.split())
+    assert "Never ask for a laptop or server step: no `setup-project apply`, no `sudo factory-...` command, no ssh" in flat
+    for name in ("factory-server/litellm-budget", "factory-server/cards-factory-key", "factory-server/figma-<COMPANY>"):
+        assert name in flat
+    assert "the work is to make it fit (factory work in factory-ops), not to send him to a laptop" in flat
