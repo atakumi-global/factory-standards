@@ -262,6 +262,11 @@ fix this itself, not block").
   both Figma links: the connection fails from the server"). Never repeat the summary; leave it
   empty when nothing was done yet. Test: a line that could just as well be in the summary does
   not belong in actions.
+- The whole card says one thing. Before you post it, read it top to bottom as the owner: no
+  line may contradict another. A card that asks him to do something never also says nothing is
+  needed from him, and old text from an earlier card or question is never carried over
+  (owner, 2026-12-04: a Snyk card said "nothing is needed from you today" above a request for a
+  token).
 - When the owner has to do something, give him the exact link to where he does it: a full
   https:// address (the app makes it clickable), and the main one in `test_url` with
   `test_label` saying what it opens ("Open Promote to stage"). Never only words like "open

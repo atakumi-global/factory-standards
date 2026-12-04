@@ -74,3 +74,9 @@ def test_red_checks_are_read_and_fixed_not_blocked():
     assert "A red check is\nwork for the factory, not a question for the owner" in TEXT
     assert "Never switch off a check, mark a finding as ignored, or loosen a policy" in " ".join(TEXT.split())
     assert "quotes the exact log line" in " ".join(TEXT.split())
+
+
+def test_a_card_never_contradicts_itself():
+    flat = " ".join(TEXT.split())
+    assert "The whole card says one thing." in flat
+    assert "never also says nothing is needed from him" in flat
