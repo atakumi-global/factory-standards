@@ -60,3 +60,9 @@ def test_closes_its_own_issues_and_never_sends_the_owner_to_the_laptop():
     assert "board close <N>" in TEXT and "Never ask the owner\nto close an issue" in TEXT
     assert "## The owner is on his phone" in TEXT
     assert "Never ask him to install anything on the server." in TEXT
+
+
+def test_a_handed_over_milestone_has_a_goal_and_is_not_asked_about():
+    assert "## Handed-over milestones and their goal" in TEXT
+    assert "never ask which work belongs to it" in TEXT
+    assert "asked once, on one issue" in TEXT

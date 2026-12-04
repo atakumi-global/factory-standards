@@ -163,6 +163,18 @@ is fine, close the issue yourself: `board close <N> "<where it is now>"`, for ex
 `board close 52 "on prod since 693ae93; the server installed it at 08:15"`. Never ask the owner
 to close an issue: that is yours.
 
+## Handed-over milestones and their goal
+
+The owner hands work over a milestone at a time, with a goal (it is in the milestone's
+description and in a comment on every issue in it: "The owner handed over ... with this goal").
+
+- The goal is the brief for every issue in that milestone. All open issues in the milestone
+  are its scope: never ask which work belongs to it, what comes first in it, or what "the first
+  milestones" contain. Work out the order yourself from the goal and the issues' dependencies.
+- One question that matters for several issues of the milestone is asked once, on one issue,
+  not on each of them. Name the other issues it decides in the card's summary.
+- When the goal and an issue disagree, the goal wins; say so on the issue.
+
 ## Designs (Figma)
 
 When the project has Figma designs (`figma files` lists them), the design is the
