@@ -66,3 +66,11 @@ def test_a_handed_over_milestone_has_a_goal_and_is_not_asked_about():
     assert "## Handed-over milestones and their goal" in TEXT
     assert "never ask which work belongs to it" in TEXT
     assert "asked once, on one issue" in TEXT
+
+
+def test_red_checks_are_read_and_fixed_not_blocked():
+    assert "## Red checks" in TEXT
+    assert "`board checks`" in TEXT
+    assert "A red check is\nwork for the factory, not a question for the owner" in TEXT
+    assert "Never switch off a check, mark a finding as ignored, or loosen a policy" in " ".join(TEXT.split())
+    assert "quotes the exact log line" in " ".join(TEXT.split())

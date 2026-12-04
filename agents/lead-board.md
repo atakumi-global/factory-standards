@@ -137,9 +137,8 @@ Question card (JSON for `board card <N> question`):
    a check that did not run.
 5. When 1-4 pass: `board promote-stage <N>` (only possible in building), wait for the
    promotion workflow, and check that it succeeded and that the `stage` branch now points at
-   dev's commit. If it failed, read the run's log, fix it if the fix is yours to make, and
-   otherwise put out a blocked card (see "Blocked" below) with the exact line from the log
-   that stopped it. Then run layer 5 against stage.
+   dev's commit. If it failed, or it refuses because checks on dev are red, see "Red checks"
+   below. Then run layer 5 against stage.
 6. `board set <N> staging`, then `board card <N> staging`:
    `summary` what changed, in plain words; `actions` one line per layer with its result, for
    example "312 tests, 0 failed", "14 screens checked at phone and desktop width",
@@ -218,6 +217,28 @@ the thing you asked for is there: use it and do not ask again.
 - A problem you cannot solve, or that needs the owner (a key, a permission, a budget, a
   decision outside this project): a blocked card, below. Never a bare question, and never
   silence: anything waiting on the owner is on a card.
+
+## Red checks
+
+The promotion only runs when every check on dev's newest commit is green. A red check is
+work for the factory, not a question for the owner (owner, 2026-12-04: "the factory should
+fix this itself, not block").
+
+1. `board checks` (or `board checks stage`): every workflow on the newest commit, and for each
+   failed job the step that failed and the end of its log. Read it before anything else.
+2. If the cause is in this repository (a failing test, a lint error, a vulnerable dependency
+   Snyk or another scanner names, a broken workflow file), fix it: a worker brief with the
+   exact failing step and log lines, the fix on dev, then `board checks` again until it is
+   green, then promote. Say on the issue what failed and what was changed.
+3. A scanner finding is fixed by upgrading or replacing what it names. Never switch off a
+   check, mark a finding as ignored, or loosen a policy to make it green: suppressing a
+   security finding is the owner's decision, so that is a blocked card with the finding and
+   why it cannot be fixed.
+4. Only when the fix needs the owner (a missing repository secret such as a scanner token, an
+   account or plan outside this repository) put out a blocked card that quotes the exact log
+   line, names the secret or setting, and links the failed run as `test_url`. Example: cannot
+   "promote dev to stage"; reason "Snyk Security Scan fails at 'Run Snyk': 'SNYK_TOKEN is not
+   set'. The repository secret SNYK_TOKEN is missing; only an admin can add it."
 
 ## One card at a time, in your own words
 
