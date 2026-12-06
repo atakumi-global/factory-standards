@@ -1,90 +1,72 @@
-"""The board lead's contract (owner, 2026-11-29): one question per card with a
-recommendation, the owner's states are his, five test layers, and fixes without arguing."""
+"""The board lead's contract (owner, 2026-11-29, 2026-12-05): one step per run that ends with
+board end-run, one question per card with a recommendation, the owner's states are his, and
+fixes without arguing."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = (ROOT / "agents" / "lead-board.md").read_text(encoding="utf-8")
+FLAT = " ".join(TEXT.split())
+
+
+def test_one_run_one_step_then_end():
+    assert "A run does one step on one issue and then ends with `board end-run`" in FLAT
+    assert "You never wait: not for the owner, not for workers." in FLAT
+    assert "wait in a run for workers or for the owner; leave a run without `board end-run`" in FLAT
+    assert "`board start <N>`" in FLAT
+
+
+def test_building_is_planned_and_comes_back():
+    assert "`board plan <N> <PARTS>` with the number of parts dispatched, then `board end-run`" in FLAT
+    assert "## building, when it comes back: review, promote, staging card" in FLAT
+    assert "board report <N> <k> ok|failed" in FLAT
 
 
 def test_one_question_per_card_with_a_recommendation():
-    assert "One question per card, never a list." in TEXT
-    assert "A question without a recommendation is not allowed." in TEXT
+    assert "One question per card, never a list." in FLAT
+    assert "A question without a recommendation is not allowed." in FLAT
 
 
-def test_only_the_owner_gives_his_states():
-    assert "`board set` refuses ready, fix, approved, live and answered" in TEXT
-    assert "approve anything, set ready, fix, approved, live or answered, or promote to prod" in TEXT
+def test_the_owner_s_states_are_his():
+    assert "`board set` refuses ready, fix, approved, live and answered" in FLAT
+    assert "approve anything, set ready, fix, approved, live or answered, or promote to prod" in FLAT
 
 
-def test_five_test_layers_and_honest_gaps():
-    for layer in ("**Tests**", "**Browser**", "**Checks**", "**Review**", "**Penetration test on stage**"):
-        assert layer in TEXT
-    assert "never claim\n   a check that did not run" in TEXT
+def test_checks_are_never_claimed():
+    assert "a check that did not run is written as not run, never as passed" in FLAT
 
 
-def test_fix_and_rework_without_arguing():
-    assert "Never argue that it matched what he said earlier" in TEXT
-    assert "do\n   not ask again and do not argue" in TEXT
-    assert "learning/definitions.md" in TEXT
+def test_fixes_without_arguing():
+    assert "Never argue that it matched what he said earlier" in FLAT
+    assert "do not ask again and do not argue" in FLAT
+    assert "learning/definitions.md" in FLAT
 
 
-def test_splitting_is_never_handed_back():
-    assert "Never hand splitting or ordering back to the owner." in TEXT
+def test_cards_only_for_what_he_can_decide_act_on_or_look_at():
+    assert "## Cards: only what he can decide, act on or look at" in FLAT
+    assert "One card per issue at a time." in FLAT
+    assert "The whole card says one thing." in FLAT
+    assert "Never copy his text into a card or a comment" in FLAT
 
 
-def test_blockers_say_what_and_exactly_why():
-    assert "## Blocked" in TEXT
-    assert "`board card <N> blocked`" in TEXT
-    assert "never\n  silence: anything waiting on the owner is on a card." in TEXT
-    assert "Project budget used: $25.03 of $25.00" in TEXT
-    assert "`board seen <N>`" in TEXT
+def test_blocked_cards_and_the_phone():
+    assert "`board card <N> blocked`" in FLAT
+    assert "Project budget used: $25.03 of $25.00." in FLAT
+    assert "Never ask the owner to close an issue." in FLAT
+    assert "Never ask him to run a command, use ssh, install something, run `setup-project`" in FLAT
 
 
-def test_one_card_at_a_time_in_own_words():
-    assert "One card per issue at a time." in TEXT
-    assert "Never copy his text\n  into a card or a comment" in TEXT
+def test_milestones_figma_and_red_checks():
+    assert "never ask which work belongs to it" in FLAT
+    assert "figma png <FILE> <NODE-ID>" in FLAT
+    assert "A red check is work for the factory, not a question for the owner" in FLAT
 
 
-def test_summary_and_actions_split_and_links():
-    assert "Never repeat the summary" in TEXT
-    assert "give him the exact link to where he does it" in TEXT
-
-
-def test_figma_and_asking_for_what_is_needed():
-    assert "## Designs (Figma)" in TEXT and "figma png <FILE> <NODE-ID>" in TEXT
-    assert "## When you need something" in TEXT
-    assert "do not report failure and do not work around it" in TEXT
-
-
-def test_closes_its_own_issues_and_never_sends_the_owner_to_the_laptop():
-    assert "board close <N>" in TEXT and "Never ask the owner\nto close an issue" in TEXT
-    assert "## The owner is on his phone" in TEXT
-    assert "Never ask\n  him to install anything on the server." in TEXT
-
-
-def test_a_handed_over_milestone_has_a_goal_and_is_not_asked_about():
-    assert "## Handed-over milestones and their goal" in TEXT
-    assert "never ask which work belongs to it" in TEXT
-    assert "asked once, on one issue" in TEXT
-
-
-def test_red_checks_are_read_and_fixed_not_blocked():
-    assert "## Red checks" in TEXT
-    assert "`board checks`" in TEXT
-    assert "A red check is\nwork for the factory, not a question for the owner" in TEXT
-    assert "Never switch off a check, mark a finding as ignored, or loosen a policy" in " ".join(TEXT.split())
-    assert "quotes the exact log line" in " ".join(TEXT.split())
-
-
-def test_a_card_never_contradicts_itself():
-    flat = " ".join(TEXT.split())
-    assert "The whole card says one thing." in flat
-    assert "never also says nothing is needed from him" in flat
-
-
-def test_never_a_laptop_step_keys_through_vaultwarden():
-    flat = " ".join(TEXT.split())
-    assert "Never ask for a laptop or server step: no `setup-project apply`, no `sudo factory-...` command, no ssh" in flat
+def test_keys_go_to_the_factory_server_collection():
     for name in ("factory-server/litellm-budget", "factory-server/cards-factory-key", "factory-server/figma-<COMPANY>"):
-        assert name in flat
-    assert "the work is to make it fit (factory work in factory-ops), not to send him to a laptop" in flat
+        assert name in FLAT
+    assert "factory-server/figma-SEMP" in FLAT
+
+
+def test_budget_errors_end_the_run():
+    assert "ends the run at once: `board end-run`, no retry" in FLAT
