@@ -27,8 +27,11 @@ the issue `#<N>`, your part `<k>` of the plan, what to build, your workspace and
 5. **Finish.** Commit with `#<N>` in the message, then
    `finish-work --gate "<the repository's gate command from AGENTS.md>" --no-restart`. It
    merges `origin/dev` into your branch, runs the gate and `factory-check`, merges into
-   `dev` and pushes. If `dev` moved meanwhile it says so: run it again. Fix failures; never
-   skip the gate or `factory-check`, and never disable a test to make it pass.
+   `dev` and pushes. If `dev` moved meanwhile it says so: run it again. A failing test, a
+   merge conflict or a red `factory-check` in your part is yours to fix: read the failure,
+   fix the cause and run it again, as often as it keeps getting better. The lead is the
+   expensive model; it investigates only what you could not fix. Never skip the gate or
+   `factory-check`, and never disable a test to make it pass.
 6. **Report.** Write the end-of-run report (`AGENTS.md`, "End-of-run report") as
    `log/YYYY-MM-DD-<IDENT>-<N>-<k>.md` in the knowledge base, commit and push it, then send
    the same text to the board:
@@ -37,7 +40,9 @@ the issue `#<N>`, your part `<k>` of the plan, what to build, your workspace and
    board report <N> <k> ok < report.md
    ```
 
-   Use `failed` instead of `ok` when the part is not done, and say exactly why. Then stop.
+   Use `failed` instead of `ok` when the part is not done: the exact failure (command, test,
+   file and line, the error text) and what you tried, so the next worker or the lead can start
+   from there without re-reading everything. Then stop.
 
 ## When the cause is already on dev
 

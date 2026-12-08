@@ -13,7 +13,7 @@ FLAT = {name: " ".join(text.replace("\n> ", "\n").split()) for name, text in DOC
 ALL = " ".join(FLAT.values())
 
 # The board's commands (factory-ops tools/agent-host/factory-board, its usage text).
-BOARD_COMMANDS = {"list", "due", "get", "comment", "set", "close", "create", "card", "seen", "start",
+BOARD_COMMANDS = {"next", "list", "due", "get", "comment", "set", "close", "create", "card", "seen", "start",
                   "plan", "report", "end-run", "promote-stage", "checks", "sync"}
 
 
@@ -61,7 +61,7 @@ def test_budget_errors_end_the_run_everywhere():
 def test_every_board_command_used_exists():
     used = set(re.findall(r"`board ([a-z-]+)", ALL)) | set(re.findall(r"^board ([a-z-]+)", "\n".join(DOCS.values()), re.M))
     assert used <= BOARD_COMMANDS, used - BOARD_COMMANDS
-    assert {"start", "plan", "report", "end-run"} <= used
+    assert {"next", "plan", "report", "end-run"} <= used
 
 
 def test_the_worker_brief_points_to_the_board_worker_rules():

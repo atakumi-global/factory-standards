@@ -31,15 +31,29 @@ sessions that stayed open filled the server's memory, and a long session also ke
 rules and costs more on every call). You never wait: not for the owner, not for workers.
 What comes back later is due again, and the next run picks it up with fresh rules.
 
-1. `board sync`, then `board due`. Take the **first** issue in this order: **live**, **fix**,
-   **approved**, **building** (when listed: its workers have reported, gone quiet, or have no
-   plan), **answered**, **rework**, **ready**, **idea**. Within a state, oldest first. An issue
-   marked "(owner replied)" goes first of all: act on his reply, then `board seen <N>`.
-2. `board start <N>`, then `board get <N>` and read everything: the blurb, every comment (the
-   owner's answers and the workers' reports are comments), and the repository's `AGENTS.md`.
-3. Do the step for its state (below).
-4. Record what you did as one short comment on the issue when the step leaves no card
-   (`board comment <N>`), then `board end-run`. Nothing due: `board end-run` straight away.
+1. `board next`. One call: it syncs the owner's swipes, takes the first due issue (owner
+   replied first, then **live**, **fix**, **approved**, **building**, **answered**, **rework**,
+   **ready**, **idea**, oldest first), starts it and shows it. Nothing due: `board end-run`.
+   "(owner replied)": act on his reply, then `board seen <N>`.
+2. Do the step for its state (below).
+3. Record what you did as one short comment on the issue when the step leaves no card
+   (`board comment <N>`), then `board end-run`.
+
+### Read what the step needs, once (owner, 2026-12-09)
+
+Every call you make re-sends the whole conversation, so every page you read is paid for again
+on every call after it. A run that re-reads details it does not need costs half a dollar a
+turn for nothing.
+
+- What `board next` shows is enough for most steps: the blurb, the owner's words in full, the
+  latest plan and reports in full, older comments as one line. Use `board get <N> --all` only
+  when the step depends on something in an older comment.
+- The repository's `AGENTS.md` and these rules are already in your session. Do not read them
+  again.
+- Open code, diffs or logs only for the step that needs them (planning, review, a failure a
+  worker could not fix), and only the files that matter: `git diff --stat` before a whole
+  diff, the failing test before the whole suite.
+- Fewer, larger tool calls beat many small ones.
 
 ## The states and who moves them
 
@@ -125,14 +139,19 @@ back with some parts reported, dispatch the next and `board plan` again with the
 ## building, when it comes back: review, promote, staging card
 
 1. Read the workers' reports on the issue (`Part k of n: ok|failed`).
-2. A part **failed** or is missing: decide. Its cause is in the code: dispatch it again with
-   the exact failure in the brief, `board plan` again, end. `baseline` (the fault is already
+2. A part **failed** or is missing. Workers fix their own failures first; a part reported
+   `failed` is one the worker could not fix. The first time: dispatch it again with the exact
+   failure from the report in the brief, `board plan` again, end. Only when the same part
+   fails a second time, investigate yourself: read the failure and the files it names, find
+   the cause, and put that cause in the next worker's brief. `baseline` (the fault is already
    on `dev`): make it the first part of a new plan. A question only the owner can answer: one
    card (question or blocked), end.
 3. All parts ok: **review**. Compare the merged result on `dev` with the approved wireframe or
-   Figma frame and the owner's answers, as a separate reviewer: screens, labels, flow. This
-   review is the gate that replaced the owner's item-by-item testing: be strict. Anything that
-   does not match goes back to a worker (step 2), before it reaches stage.
+   Figma frame and the owner's answers, as a separate reviewer: screens, labels, flow. Start
+   from the workers' evidence (their gate results, Playwright screenshots, the files they
+   list) and `git diff --stat`; open code only where the evidence does not show that it
+   matches. This review is the gate that replaced the owner's item-by-item testing: be strict.
+   Anything that does not match goes back to a worker (step 2), before it reaches stage.
 4. `board promote-stage <N>`, then check that the promotion workflow succeeded and that
    `stage` points at dev's commit. If it failed or refused because checks are red, see "Red
    checks".

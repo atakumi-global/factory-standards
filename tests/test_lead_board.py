@@ -13,7 +13,17 @@ def test_one_run_one_step_then_end():
     assert "A run does one step on one issue and then ends with `board end-run`" in FLAT
     assert "You never wait: not for the owner, not for workers." in FLAT
     assert "wait in a run for workers or for the owner; leave a run without `board end-run`" in FLAT
-    assert "`board start <N>`" in FLAT
+    assert "1. `board next`. One call:" in FLAT
+
+
+def test_the_lead_reads_what_the_step_needs_once():
+    assert "### Read what the step needs, once (owner, 2026-12-09)" in FLAT
+    assert "The repository's `AGENTS.md` and these rules are already in your session. Do not read them again." in FLAT
+    assert "read everything" not in FLAT
+
+
+def test_workers_fix_first_and_the_lead_investigates_a_second_failure():
+    assert "Only when the same part fails a second time, investigate yourself" in FLAT
 
 
 def test_building_is_planned_and_comes_back():
