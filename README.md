@@ -17,7 +17,7 @@ per-repository exceptions) lives in `atakumi-global/factory-ops`.
 | `WORKFLOW.md` | Canonical branch and finish sequence (no PRs; gate and `factory-check` before `dev`) |
 | `STACK.md` | The `./stack.sh` contract every project implements (local stack and dev preview) |
 | `HOSTING.md` | The public site hosting standard behind Bunny CDN: https origin, Forward Host Header, query-string caching and the no-cache rule for admin, API and logged-in users |
-| `templates/` | The golden set copied into each project: `AGENTS.md`, `CONSTITUTION.md`, `HANDOVER.md`, `plane.json` (→ `.plane.json`), `gitignore` (→ `.gitignore`), `CODEOWNERS`, `stack.sh`, `docs/`, `project/`, `design-system/DESIGN.md`, `prototypes/` |
+| `templates/` | The golden set copied into each project: `AGENTS.md`, `CONSTITUTION.md`, `HANDOVER.md`, `plane.json` (→ `.plane.json`), `gitignore` (→ `.gitignore`), `CODEOWNERS`, `stack.sh`, `docs/`, `project/`, `design-system/DESIGN.md`, `prototypes/`. `templates/board/` holds the editions for board projects (GitHub issues and the cards app, no Plane); setup-project uses a board file instead of the plain one when it exists |
 | `kb/` | Knowledge-base convention and the template for `kb-<company>-<project>` repositories |
 | `scripts/sync_agents_md.py` | Deletes an old copied standard section from a repository's `AGENTS.md` |
 | `scripts/factory-check` | The security scans CI runs, for use before finishing |

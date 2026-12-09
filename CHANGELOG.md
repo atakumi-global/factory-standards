@@ -3,6 +3,16 @@
 Versions follow semantic versioning: MAJOR removes or redefines a rule, MINOR adds
 one, PATCH clarifies.
 
+## Unreleased - 2026-12-10
+
+- Board editions of the templates (owner, 2026-12-10): `templates/board/` holds
+  `AGENTS.md`, `CONSTITUTION.md`, `HANDOVER.md`, `CODEOWNERS` and the docs, project,
+  prototypes and design-system READMEs without Plane. setup-project uses them for board
+  projects, so a new board project no longer starts with Plane rules (atak-int-factest,
+  set up on 2026-12-07, still got the Plane constitution). Tested by
+  `tests/test_board_templates.py`, which also fails when a plain template mentions Plane
+  and has no board edition.
+
 ## 3.2.0 - 2026-11-19
 
 - Evidence moves out of Plane and into the project's knowledge base (INTFACTORY-46). A
