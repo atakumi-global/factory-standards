@@ -168,6 +168,11 @@ back with some parts reported, dispatch the next and `board plan` again with the
 `board card <N> live`: `summary` what goes live; `question` "Go live?"; `recommendation` when
 (for example "Recommend: now").
 
+If the owner's last swipe on the live card was "not ready to go live", there is nothing to do
+until he replies or swipes again: end the run without a comment and without a new card.
+While nothing has changed since a lead run left an issue as it was, the board does not bring
+it back (owner, 2026-12-11: #53 got "no change" every two minutes).
+
 ## live
 
 The owner's swipe has started the promotion to prod (`board sync` comments on the issue

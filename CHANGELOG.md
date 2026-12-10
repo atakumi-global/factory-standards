@@ -5,6 +5,9 @@ one, PATCH clarifies.
 
 ## Unreleased - 2026-12-10
 
+- Lead rules (owner, 2026-12-11): after "not ready to go live" the lead ends the run without a
+  comment or a new card. The board itself no longer brings back an issue that a lead run left
+  unchanged (factory-ops, `board end-run`); #53 got "no change" every two minutes.
 - Board editions of the templates (owner, 2026-12-10): `templates/board/` holds
   `AGENTS.md`, `CONSTITUTION.md`, `HANDOVER.md`, `CODEOWNERS` and the docs, project,
   prototypes and design-system READMEs without Plane. setup-project uses them for board
