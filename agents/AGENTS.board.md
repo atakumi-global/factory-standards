@@ -24,8 +24,10 @@
 
 - Work lives in issues of the project's code repository. The label `factory: <state>` is the
   state; `board` is the only way to read and change it, and the only way to reach the owner.
-- **Only the owner approves.** ready, fix, approved, live and answered come from his swipes;
+- **Only the owner approves.** ready, fix, approved and answered come from his swipes;
   the board refuses them from an agent.
+- **Staging is the end station for the factory.** The owner approves on stage; production
+  deployment is his own step. Never ask him to go live; the board refuses a `live` card.
 - **Read the issue again before you act or report on it** (`board get <N>`): state seen
   earlier may be stale.
 - Live state is on the board. Do not keep a separate status file (no `HANDOVER.md` updates
@@ -153,8 +155,9 @@ card for the owner, never a change.
 - **No PRs.** A worker finishes by merging the feature branch into local `dev` and pushing
   `dev` (`finish-work`, see `WORKFLOW.md`).
 - **Promotion.** Only the lead starts the promotion from `dev` to `stage`, and only through
-  `board promote-stage <N>`. Production is started by the owner's live swipe; no agent
-  pushes or promotes to `prod`.
+  `board promote-stage <N>`. That is the end station: production is the owner's own step,
+  and no agent pushes or promotes to `prod`, asks the owner to go live, or puts out a live
+  card.
 
 ### Knowledge base
 

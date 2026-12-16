@@ -31,6 +31,8 @@ def test_promotion_has_one_rule():
     assert "Only the lead starts the promotion from `dev` to `stage`, and only through `board promote-stage <N>`" in FLAT["AGENTS.board.md"]
     assert "`board promote-stage <N>`" in FLAT["lead-board.md"]
     assert "promote" in FLAT["worker-board.md"] and "push `stage` or `prod`, promote" in FLAT["worker-board.md"]
+    assert "Staging is the end station" in FLAT["AGENTS.board.md"] or "staging is the end station" in FLAT["AGENTS.board.md"]
+    assert "live card" not in FLAT["lead-board.md"] or "never put out a live card" in FLAT["lead-board.md"]
 
 
 def test_no_agent_edits_ci_and_nobody_is_told_to():
