@@ -155,5 +155,5 @@ This project's data policy is **standard**, recorded in `factory-config`.
   swipes, GitHub issues and milestones as the source of truth, branch flow without
   pull requests.
 - **2.0.1 (2026-12-16).** Staging is the end station for the factory; production
-  promotion is the owner's own step, not a factory card or state.
+  promotion is the owner's own step, not a factory card or state. Owner-ratified 2026-12-16.
 - **1.0.0 (2026-11-10).** First version, Plane era.
