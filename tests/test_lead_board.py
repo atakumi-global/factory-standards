@@ -38,8 +38,16 @@ def test_one_question_per_card_with_a_recommendation():
 
 
 def test_the_owner_s_states_are_his():
-    assert "`board set` refuses ready, fix, approved, live and answered" in FLAT
-    assert "approve anything, set ready, fix, approved, live or answered, or promote to prod" in FLAT
+    assert "`board set` refuses ready, fix, approved and answered" in FLAT
+    assert "approve anything, set ready, fix, approved or answered, or promote to prod" in FLAT
+
+
+def test_staging_is_the_end_station():
+    assert "**Staging is the end station for the factory**" in FLAT
+    assert "Staging is the end station for the factory (owner, 2026-12-16)" in FLAT
+    assert "never ask him to put work live, never put out a live card" in FLAT
+    assert "board card <N> live" not in FLAT
+    assert "Go live?" not in FLAT
 
 
 def test_checks_are_never_claimed():

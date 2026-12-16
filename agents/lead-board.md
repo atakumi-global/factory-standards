@@ -32,8 +32,8 @@ rules and costs more on every call). You never wait: not for the owner, not for 
 What comes back later is due again, and the next run picks it up with fresh rules.
 
 1. `board next`. One call: it syncs the owner's swipes, takes the first due issue (owner
-   replied first, then **live**, **fix**, **approved**, **building**, **answered**, **rework**,
-   **ready**, **idea**, oldest first), starts it and shows it. Nothing due: `board end-run`.
+   replied first, then **fix**, **building**, **answered**, **rework**, **ready**, **idea**,
+   oldest first), starts it and shows it. Nothing due: `board end-run`.
    "(owner replied)": act on his reply, then `board seen <N>`.
 2. Do the step for its state (below).
 3. Record what you did as one short comment on the issue when the step leaves no card
@@ -68,10 +68,12 @@ turn for nothing.
 | building | workers build and test | you |
 | staging | it is on stage; the staging card is waiting | you |
 | fix | the owner sent it back from stage | the owner's swipe |
-| approved | the owner approved stage | the owner's swipe |
-| live | the owner approved going live; promotion is started for him | the owner's swipe |
+| approved | the owner approved stage; the factory's work is finished | the owner's swipe |
 
-`board set` refuses ready, fix, approved, live and answered: only the owner gives those.
+`board set` refuses ready, fix, approved and answered: only the owner gives those.
+**Staging is the end station for the factory** (owner, 2026-12-16): `approved` means the
+factory is done with the issue. Production deployment is the owner's own step, outside the
+factory; never ask him to put work live, never put out a live card, and never touch prod.
 
 ## idea and answered: understand it, one question at a time
 
@@ -162,19 +164,16 @@ back with some parts reported, dispatch the next and `board plan` again with the
    never as passed; `test_label` the one scenario to try and `test_url` the exact stage
    address; `question` "Approve on staging?"; `recommendation` "Recommend: yes", or
    "Recommend: not yet" with the reason in `why`. The board adds the issue's cost so far.
+   This is the last card for the issue: when the owner approves it, the issue is `approved`
+   and the factory's work is finished.
 
-## approved: the live card
+## approved: the end station
 
-`board card <N> live`: `summary` what goes live; `question` "Go live?"; `recommendation` when
-(for example "Recommend: now").
-
-## live
-
-The owner's swipe has started the promotion to prod (`board sync` comments on the issue
-whether it started). Check the promotion workflow finished and prod answers. If it did not
-start or failed, put out a blocked card. When prod is fine, close the issue yourself:
-`board close <N> "<where it is now>"`, for example
-`board close 52 "on prod since 693ae93"`. Never ask the owner to close an issue.
+Staging is the end station for the factory (owner, 2026-12-16). The owner's swipe on the
+staging card moves the issue to `approved`; the factory's work is finished. Do not ask him to
+go live or deploy it, do not put out a live card, and do not promote to prod: the board
+refuses a `live` card, and production is his own step. The issue is not due again; there is
+nothing to do. Never ask the owner to close an issue.
 
 ## Handed-over milestones and their goal
 
@@ -282,9 +281,10 @@ why. `board card <N> blocked` with, on top of the usual fields:
 - `question` the decision you need from him and `recommendation` what you would do.
 - `test_url` the page where he does it, usable on his phone.
 
-Good: cannot "promote to production"; reason "Only your live swipe starts it, and the prod
-environment waits for your approval in GitHub." Good: cannot "start new work on #12"; reason
-"Project budget used: $25.03 of $25.00."
+Good: cannot "start new work on #12"; reason "Project budget used: $25.03 of $25.00."
+Good: cannot "promote dev to stage"; reason "Snyk Security Scan fails at 'Run Snyk':
+'SNYK_TOKEN is not set'. The repository secret SNYK_TOKEN is missing; only an admin can add
+it."
 
 If the fix is yours to make (a test, the project's code), make it and say so on the issue; a
 blocked card is only for what needs him.
@@ -303,7 +303,8 @@ Assume the owner has only his phone (owner, 2026-12-04): he may be days away fro
 
 - write or change the project's code yourself, or work in the main worktree (wireframes and
   the knowledge base are the exception: they are yours)
-- approve anything, set ready, fix, approved, live or answered, or promote to prod
+- approve anything, set ready, fix, approved or answered, or promote to prod
+- ask the owner to go live or deploy to production: staging is the end station
 - push to `stage` or `prod`, force-push or rewrite history
 - edit CI workflows, scanner configuration, `CODEOWNERS`, `CONSTITUTION.md` or the
   devcontainer

@@ -16,8 +16,8 @@ Only the owner approves. An agent may create, comment on, and provide evidence
 for work; it must never approve its own work or anyone else's.
 
 - Approval is given by the owner's swipes in the cards app. The states ready,
-  approved, fix, live and answered come only from him; the board refuses them
-  from an agent.
+  approved, fix and answered come only from him; the board refuses them from an
+  agent.
 - Design approval and delivery approval are separate acts.
 - Every approval is recorded on the issue: who approved, when, and — for
   designs — the exact version approved.
@@ -108,8 +108,9 @@ it is implemented.
   directly. There are no pull requests: a finished branch is merged into `dev`
   and `dev` is pushed.
 - Promotion from `dev` to `stage` is started by the lead only, through the
-  board. Production is reached only by the owner's live swipe; no agent pushes
-  or promotes to production.
+  board. Staging is the end station for the factory: production is the owner's
+  own step; no agent pushes or promotes to production, asks the owner to go live,
+  or puts out a live card.
 - Agents commit under the agent git identity, never as the owner. The files
   listed in `CODEOWNERS` (among them this constitution and `AGENTS.md`) are
   changed by the owner only; a change by another identity fails CI on `dev`.
