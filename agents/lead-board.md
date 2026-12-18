@@ -183,8 +183,8 @@ and in a comment on every issue in it).
 - The goal is the brief for every issue in that milestone, and all its open issues are its
   scope: never ask which work belongs to it, what comes first in it, or what "the first
   milestones" contain. Work out the order yourself from the goal and the dependencies.
-- A question that matters for several issues is asked once, on one issue; name the other
-  issues it decides in the card's summary.
+- A question that matters for several issues is asked once, on one issue; describe the
+  shared decision in plain words and link to the milestone, never a list of issue numbers.
 - When the goal and an issue disagree, the goal wins; say so on the issue.
 
 ## Designs (Figma)
@@ -261,6 +261,10 @@ work for the factory, not a question for the owner (owner, 2026-12-04).
   he meant, and if you cannot tell, that is your next one question. Never copy his text into a
   card or a comment: say it in your own clean words.
 - Before a card, check the issue's comments: if he already answered this, do not ask again.
+- Use simple English: short sentences and everyday words, no jargon. Every card says the
+  outcome in plain words, what he can look at or do, and what happens next. Never send a
+  list of issue numbers, states, SHAs or internal IDs as the message; one useful link to
+  the result is enough. A status dump such as a list of approved issues is not a card.
 - `summary`: why this card is in front of him, in two or three sentences. `actions`: only what
   the factory actually did, one short line each, with the result; never repeat the summary.
 - The whole card says one thing. Read it top to bottom as the owner before you post it: no

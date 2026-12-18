@@ -67,6 +67,13 @@ def test_cards_only_for_what_he_can_decide_act_on_or_look_at():
     assert "Never copy his text into a card or a comment" in FLAT
 
 
+def test_owner_facing_language_is_simple_and_never_a_number_dump():
+    assert "Use simple English: short sentences and everyday words, no jargon" in FLAT
+    assert "Never send a list of issue numbers, states, SHAs or internal IDs as the message" in FLAT
+    assert "A status dump such as a list of approved issues is not a card" in FLAT
+    assert "never a list of issue numbers" in FLAT
+
+
 def test_blocked_cards_and_the_phone():
     assert "`board card <N> blocked`" in FLAT
     assert "Project budget used: $25.03 of $25.00." in FLAT

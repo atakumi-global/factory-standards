@@ -34,7 +34,8 @@ the issue `#<N>`, your part `<k>` of the plan, what to build, your workspace and
    `factory-check`, and never disable a test to make it pass.
 6. **Report.** Write the end-of-run report (`AGENTS.md`, "End-of-run report") as
    `log/YYYY-MM-DD-<IDENT>-<N>-<k>.md` in the knowledge base, commit and push it, then send
-   the same text to the board:
+   the same text to the board. Use simple English in the manager summary: short sentences,
+   everyday words, the outcome first; never a list of issue numbers as the result.
 
    ```
    board report <N> <k> ok < report.md
