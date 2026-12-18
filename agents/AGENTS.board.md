@@ -174,6 +174,10 @@ finishing.
 
 ### Communication
 
+- **Use simple English for the owner.** Short sentences and everyday words, no jargon.
+  Say the outcome in plain words, what he can look at or do, and what happens next.
+  Never send a list of issue numbers, states, SHAs or internal IDs as the message; one
+  useful link to the result is enough. Technical evidence stays on the issue.
 - Be concise and specific; quote exact commands, identifiers and states.
 - **Every action you describe names three things:** the machine or system it runs on
   (the owner's laptop, MacGyver, the GitHub web UI), the full path or full URL, and the
